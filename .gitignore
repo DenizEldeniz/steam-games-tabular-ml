@@ -1,0 +1,13 @@
+# Büyük veri dosyaları (GitHub 100 MB sınırı)
+*.csv
+*.json
+*.parquet
+data/
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.venv/
+venv/
+models/
