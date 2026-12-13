@@ -10,18 +10,18 @@ diller, platformlar, yayıncı, mağaza sayfası) bakarak **ticari olarak başar
 
 | Model | Macro F1 | ROC-AUC | PR-AUC |
 |---|---|---|---|
-| Perceptron (baseline) | 0.657 | 0.760 | 0.387 |
-| **XGBoost (Optuna)** | **0.704** | **0.815** | **0.507** |
-| TabNet | 0.683 | 0.783 | 0.450 |
+| Perceptron (baseline) | 0.687 | 0.782 | 0.456 |
+| **XGBoost (Optuna)** | **0.710** | **0.819** | **0.517** |
+| TabNet | 0.693 | 0.783 | 0.457 |
 
 Rastgele bir modelin PR-AUC'si 0.122'dir (başarılı oyun oranı). En iyi model başarılı oyunların
-%54'ünü yakalıyor; "başarılı" dediği oyunların %44'ü gerçekten başarılı, yani rastgele seçimden
-yaklaşık 3.6 kat daha isabetli.
+%52'sini yakalıyor; "başarılı" dediği oyunların %47'si gerçekten başarılı, yani rastgele seçimden
+yaklaşık 3.9 kat daha isabetli. TabNet, iyi kurulmuş doğrusal baseline'ı geçemedi.
 
 **Güvenilirlik:** Sonuçlar 19 yaygın veri bilimi tuzağına karşı test edildi (Notebook 07). Öne çıkanlar:
-- **Seçimlerde test seti yok:** Tüm seçimler test seti dışındaki veriyle yapıldı. CV ve test skorları tutarlı (0.494'e karşı 0.507).
-- **Zamansal doğrulama:** 2017-2022 ile eğitip 2022-2024'te test edince ROC-AUC 0.790 çıktı. Rastgele ayrım bu kadar iyimser.
-- **Etiket belirsizliği:** Hataların %40'ı, 50.000 eşiğine komşu ve etiketi belirsiz iki sahip aralığında yoğunlaşıyor.
+- **Seçimlerde test seti yok:** Tüm seçimler test seti dışındaki veriyle yapıldı. CV ve test skorları tutarlı (0.503'e karşı 0.517).
+- **Zamansal doğrulama:** 2017-2022 ile eğitip 2022-2024'te test edince ROC-AUC 0.792 çıktı (aynı boyutta rastgele ayrımda 0.815). Rastgele ayrım bu kadar iyimser.
+- **Etiket belirsizliği:** Hataların %42'si, 50.000 eşiğine komşu ve etiketi belirsiz iki sahip aralığında yoğunlaşıyor.
 
 ## Veri
 
@@ -101,6 +101,8 @@ for nb in 0*.ipynb; do jupyter nbconvert --to notebook --execute --inplace "$nb"
 - **Sızıntı önleme:** Satış sonrası oluşan sütunlar (yorumlar, oynanma süresi, eşzamanlı oyuncu,
   DLC sayısı, indirim, Trading Cards kategorisi) atıldı. Veri genelinden öğrenilen her şey (tür
   sözlükleri, stüdyo sayımları, doldurma, encoding, scaling) **sadece train'e fit** edildi.
+- **Veri toplama izleri:** Fragman sayısı sadece yeniden taranan satırlarda dolu olduğu için atıldı. `Price`
+  o günkü indirimli fiyat olduğu için liste fiyatına çevrildi (bilinen satırlarda %99.8 doğru).
 - **Zaman penceresi:** Steam Direct öncesi oyunlar (Greenlight elemesi → survivorship bias) ve
   Haziran 2024 sonrası oyunlar (sahip sayısı henüz olgunlaşmamış) çıkarıldı.
 - **Seçimlerde test seti yok:** Doldurma yöntemi train'de, scaler ve hiperparametreler CV ile,
@@ -112,6 +114,8 @@ for nb in 0*.ipynb; do jupyter nbconvert --to notebook --execute --inplace "$nb"
 
 - Etiketler SteamSpy'ın yorum sayısına dayalı **tahminleridir**; 50.000 eşiğine yakın oyunların
   etiketi belirsizdir.
+- Özellikler Aralık 2026 anlık görüntüsüne aittir; dil sayısı, başarımlar ve kategoriler çıkıştan sonra
+  güncellenmiş olabilir.
 - Mağazadan kaldırılan oyunlar veride yoktur; raporlanan başarı oranı bir üst sınırdır.
 - Rastgele train/test ayrımı sonuçları gerçek kullanım için hafif iyimserdir (bkz. Notebook 07 §2).
 - Özellik önemleri ve ilişkiler **nedensel değil, ilişkiseldir**.
